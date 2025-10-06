@@ -1,9 +1,11 @@
 import numpy as np
 from scipy.ndimage import gaussian_filter
 from scipy import misc
+import pandas as pd
 
 
-__all__ = ['rand_array', 'smooth_image', 'my_mat_solve']
+
+__all__ = ['rand_array', 'smooth_image', 'my_mat_solve', 'create_df']
 
 
 def rand_array(shape):
@@ -14,3 +16,6 @@ def smooth_image(a, sigma=1):
 
 def my_mat_solve(A, b):
     return A.inv() * b
+
+def create_df(data, columns):
+    return pd.DataFrame(data, columns=columns)
